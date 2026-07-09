@@ -1,0 +1,48 @@
+/*-- scss:defaults --*/
+
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Nunito:wght@400;600&display=swap');
+
+/*-- scss:rules --*/
+
+.reveal h1 {
+    font-family: 'Merriweather', serif;
+    color: #006B3F;
+}
+
+.reveal h2 {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    color: #2E8B57;
+}
+
+.reveal a {
+    color: #B8960C;
+}
+
+.reveal a:hover {
+    color: #FCD116;
+}
+
+.reveal blockquote {
+    border-left: 4px solid #CE1126;
+    color: #555555;
+    font-style: italic;
+}
+
+.reveal .slide-number {
+    color: #006B3F;
+}
+
+.reveal .center-slide {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100%;
+}
+
+.reveal .highlight {
+    color: #4A90D9;
+    font-weight: 600;
+}

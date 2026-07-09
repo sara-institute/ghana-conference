@@ -1,0 +1,808 @@
+---
+title: "R for Beginners"
+subtitle: "Dr. Ajay Kumar Koli - SARA Institute of Data Science, India"
+author: "Ghana R Conference 2026"
+date: "9 July 2026"
+date-format: long
+format:
+  revealjs:
+    theme: [default, style.scss]
+    backgroundcolor: "#FAFAF7"
+    fontcolor: "#1A1A2E"
+#mainfont: "Lato"
+logo: images/logo-ghana.png
+slide-number: c/t
+incremental: true
+execute: 
+  echo: true
+---
+
+## {background-image="images/ghana-conf.jpg" background-size="contain" background-position="middle" background-color="black"}
+
+## About SARA {background-image="images/diver-she.png" background-size="30%" background-position="80% 70%"}
+
+> [A Non-profit Educational Institute]{.highlight}
+
+- Provide low-cost data science education
+- Priority admission for marginalised communities & women
+- Prevent data injustice
+
+::: footer
+SARA Website: <https://sara-edu.netlify.app/>
+:::
+
+
+---
+
+## Data Schools {background-color="black"}
+
+::: {.panel-tabset}
+
+### Summer School
+
+::: {#fig-summer layout-ncol=2}
+
+![1st, 22-26, July 2024](images/summer-students1.jpeg){#fig-surus}
+
+![2nd, 25-29, July 2025](images/summer-students2.png){#fig-hanno}
+
+Participants of the SARA Summer Schools "R for Researchers"
+:::
+
+### Winter School 
+
+::: {#fig-winter layout-ncol=2}
+
+![1st, 16-20, Dec 2024](images/winter-students1.jpeg){#fig-surus}
+
+![2nd, 23-27,  Jan 2026](images/winter-students2.jpeg){#fig-hanno}
+
+Participants of the SARA Winter Schools "Statistics using R"
+:::
+
+### Bootcamp
+
+::: {#fig-bootcamp layout-ncol=2}
+
+![1st, 3-7, March 2025](images/bootcamp-students1.jpg){#fig-surus}
+
+![2nd, 20-22, March 2026](images/bootcamp-students2.png){#fig-hanno}
+
+Participants of the SARA Coding Bootcamps "Publish using Quarto"
+:::
+
+:::
+
+## Data Science Project {background-color="black"}
+
+<br>
+
+![](https://r4ds.hadley.nz/diagrams/data-science/base.png){fig-align="center"}
+
+::: footer
+Image source: <https://r4ds.hadley.nz/>
+:::
+
+## The R Programming Language
+
+<br> <br>
+
+::::: columns
+::: {.column width="25%"}
+![](https://www.r-project.org/logo/Rlogo.png)
+:::
+
+::: {.column width="5%"}
+
+:::
+
+::: {.column width="70%"}
+> "R is a free software environment for statistical computing and graphics."
+:::
+:::::
+
+::: footer
+R website link: <https://www.r-project.org/>
+:::
+
+## 🥳 Latest Ranking of R
+
+<br>
+
+Rank [`#8`]{.stat-callout} in May 2026: Highest Position (since 2007)
+
+![](images/ratiing-r.png){fig-align="center"}
+
+::: footer
+Source: <https://www.tiobe.com/tiobe-index/r/>
+:::
+
+## History of R
+
+:::: {.nonincremental}
+
+- Intially as **S** language by Bell Labs.
+
+- First appeared in **August 1993** as R language by:
+
+::: {layout-ncol=2 }
+![Ross Ihaka, New Zealand Statistician](images/ross.jpg){width=2.50in}
+
+![Robert Gentleman, Canadian Statistician](images/robert.jpg){width=2.50in}
+:::
+
+::::
+
+## Download R from CRAN {.clr-ocean}
+
+Demo: <https://www.r-project.org/>
+
+![](images/cran.png)
+
+## R Console
+
+::: columns
+::: {.column width="50%"}
+
+<br>
+
+-   R version 4.6.0 (2026-04-24)
+
+-   R name "Because it was There"
+
+-   R licence "ABSOLUTELY NO WARRANTY"
+
+-   R prompt `>`
+:::
+
+::: {.column width="50%"}
+
+![](images/console-r.png){width=75% fig-align='center'}
+:::
+:::
+
+## Workspace Image
+
+:::: columns
+::: {.column width="52%"}
+
+<br>
+
+[Don't save workspace image]{.badge}
+
+-   It helps in "freshly minted R sessions".
+
+-   "put more trust in your script than in your memory".
+:::
+
+::: {.column width="48%"}
+![](images/console-workspace.png){width=75% fig-align='center'}
+:::
+::::
+
+::: footer
+Source: [R Bloggers](https://www.r-bloggers.com/2017/04/using-r-dont-save-your-workspace/)
+:::
+
+# R Coding {background-image="images/heartyr.gif" background-size="50%" background-position="right"}
+
+::: footer
+Artwork by [Allison Horst](https://www.allisonhorst.com/)
+:::
+
+## Ways to Run R code
+
+::: {.panel-tabset}
+
+## Console
+
+- Type code directly after the `>` prompt and press Enter to run
+- Best for quick, one-line commands and experimenting
+- Output appears immediately below your command
+- Nothing is saved - closing R loses everything you typed
+- Think of it as a **scratch pad**
+
+## R Script (`.R` File)
+
+- Write multiple lines of code in a plain text file saved as `.R`
+- Code is saved and reusable - you can share it with others
+- Output appears in the Console, plots appear in the Plots pane
+
+
+## Quarto File (`.qmd`)
+
+- Mix R code chunks with text, headings, and images in one document
+- Click `Render` to produce a final HTML, PDF, or Word report
+- Perfect for reproducible research and sharing your full analysis as a report
+:::
+
+## R Console {auto-animate=true}
+
+<br>
+
+::: columns
+::: {.column width="50%"}
+### Code
+```{r}
+#| label: number
+#| eval: false
+7
+```
+:::
+
+::: {.column width="50%"}
+### Output
+
+```{r}
+#| label: number
+#| echo: false
+```
+:::
+:::
+
+<br>
+
+. . .
+
+::: {.callout-tip}
+- Press `Enter` key to run the code in console
+
+- Copy code to clipboard
+:::
+
+## R Console: Addition {auto-animate=true}
+
+<br>
+
+::: columns
+::: {.column width="50%"}
+### [Code]{.center}
+
+```{r}
+#| label: add
+#| eval: false
+2 + 1
+```
+:::
+
+::: {.column width="50%"}
+### [Output]{.center}
+
+```{r}
+#| label: add
+#| echo: false
+
+```
+:::
+:::
+
+## Operators
+
+<br>
+
+`12 + 3` in this code [`+`]{.stat-callout} is an operator.
+
+<br>
+
+. . . 
+
+> "Operators are used to perform operations on **variables** and **values.**"
+
+::: footer
+Source: [w3schools](https://www.w3schools.com/r/r_operators.asp)
+:::
+
+## Arithmetic Operators
+
+> "Arithmetic operators are used with numeric values to perform common mathematical operations."
+
+. . . 
+
+::: {.tip-box}
+- Put spaces between and around operators (`= + - * /`)
+
+- Increase screen font size for better view.
+:::
+
+## Arithmetic Operators
+
+<br>
+
+| Operator | Name           | Example   |
+|----------|----------------|-----------|
+| `+`      | Addition       | `x + y`   |
+| `-`      | Subtraction    | `x - y`   |
+| `*`      | Multiplication | `x * y`   |
+| `/`      | Division       | `x / y`   |
+| `^`      | Exponent       | `x ^ y`   |
+| `%%`     | Remainder      | `x %% y`  |
+
+::: footer
+Source: [w3schools](https://www.w3schools.com/r/r_operators.asp)
+:::
+
+
+## R Console: Subtraction {auto-animate=true}
+
+<br>
+
+::: columns
+
+::: {.column width="50%"}
+### [Code]{.center}
+
+```{r}
+#| label: subtract
+#| eval: false
+10 - 2
+```
+:::
+
+::: {.column width="50%"}
+### [Output]{.center}
+
+```{r}
+#| label: subtract
+#| echo: false
+```
+:::
+
+:::
+
+## R Console: Multiplication {auto-animate=true}
+
+<br>
+
+::: columns
+::: {.column width="50%"}
+### [Code]{.center}
+
+```{r}
+#| label: multiply
+#| eval: false
+12 * 4
+```
+:::
+
+::: {.column width="50%"}
+### [Output]{.center}
+
+```{r}
+#| label: multiply
+#| echo: false
+```
+:::
+:::
+
+## R Console: Division {auto-animate=true}
+
+<br>
+
+::: columns
+::: {.column width="50%"}
+### [Code]{.center}
+
+```{r}
+#| label: division
+#| eval: false
+25 / 5
+```
+:::
+
+::: {.column width="50%"}
+### [Output]{.center}
+
+```{r}
+#| label: division
+#| echo: false
+```
+:::
+:::
+
+## R Console 
+
+<br>
+
+::: columns
+::: {.column width="70%"}
+### [Code]{.center}
+
+```{r}
+#| label: calci5
+#| eval: false
+3434 + 343453 * 2323 / 534 - 1000
+```
+:::
+
+::: {.column width="30%"}
+### [Output]{.center}
+
+```{r}
+#| label: calci5
+#| echo: false
+```
+:::
+:::
+
+. . .
+
+<br>
+
+::: {.callout-important}
+R follows the BODMAS (bracket, order, division, multiplication, addition and subtraction) rule to solve mathematical equations.
+:::
+
+
+## R Comparison Operators
+
+<br>
+
+> "Comparison operators are used to compare two values."
+
+## R Comparison Operators
+
+<br>
+
+| Operator | Name                     | Example   |
+|----------|--------------------------|-----------|
+| `==`     | Equal                    | `x == y`  |
+| `!=`     | Not equal                | `x != y`  |
+| `>`      | Greater than             | `x > y`   |
+| `<`      | Less than                | `x < y`   |
+| `>=`     | Greater than or equal to | `x >= y`  |
+| `<=`     | Less than or equal to    | `x <= y`  |
+
+::: footer
+Source: [w3schools](https://www.w3schools.com/r/r_operators.asp)
+:::
+
+## R Console
+
+<br>
+
+::: columns
+::: {.column width="50%"}
+### [Code]{.center}
+
+```{r}
+#| label: logic1
+#| eval: false
+4 == 5
+```
+:::
+
+::: {.column width="50%"}
+### [Output]{.center}
+
+```{r}
+#| label: logic1
+#| echo: false
+```
+:::
+:::
+
+## R Console
+
+<br>
+
+::: columns
+::: {.column width="50%"}
+### [Code]{.center}
+
+```{r}
+#| label: logic2
+#| eval: false
+67 > 60
+```
+:::
+
+::: {.column width="50%"}
+### [Output]{.center}
+
+```{r}
+#| label: logic2
+#| echo: false
+```
+:::
+:::
+
+## R Miscellaneous Operator {auto-animate=true}
+
+> "Miscellaneous operators are used to manipulate data."
+
+<br>
+
+. . .
+
+::: columns
+::: {.column width="50%"}
+### [Code]{.center}
+
+```{r}
+#| label: misc1
+#| eval: false
+12:36
+```
+:::
+
+::: {.column width="50%"}
+### [Output]{.center}
+
+```{r}
+#| label: misc1
+#| echo: false
+```
+
+:::
+:::
+
+::: footer
+Source: [w3schools](https://www.w3schools.com/r/r_operators.asp)
+:::
+
+## [What if we want to add all these values in R?]{.clr-tom}
+
+<br>
+
+```{r}
+#| label: misc1
+#| echo: false
+```
+
+# R Functions {background-image="images/exploder.gif" background-size="40%" background-position="right"}
+
+::: footer
+Artwork by [Allison Horst](https://www.allisonhorst.com/)
+:::
+
+## R Function
+
+> A function is a **shortcut for a task we do repeatedly**.
+
+. . .
+
+> "A function, in a programming environment, is a set of **instructions**."
+
+## R Function `sum()` {auto-animate=true}
+
+::: panel-tabset
+### Code
+
+```{r}
+#| label: fun-sum1
+#| eval: false
+sum(2, 4, 6)
+```
+
+### Output
+
+```{r}
+#| label: fun-sum1
+#| echo: false
+```
+:::
+
+## Structure of R function {.center transition="fade"} 
+
+<br>
+
+![](images/function_str1.png)
+
+## Structure of R function {.center transition="fade"}
+
+<br>
+
+![](images/function_str2.png)
+
+## Structure of R function {.center transition="fade"}
+
+<br>
+
+![](images/function_str3.png)
+
+## Structure of R function {.center transition="fade"}
+
+<br>
+
+![](images/function_str4.png)
+
+## Structure of R function {.center transition="fade"}
+
+<br>
+
+![](images/function_str5.png)
+
+<!-- ## Structure of R function {.center background-image="images/function-args.png" background-size="80%"} -->
+
+## R Function `sum()`
+
+::: panel-tabset
+### Code
+
+```{r}
+#| label: fun-sum2
+#| eval: false
+sum(12:36)
+```
+
+### Output
+
+```{r}
+#| label: fun-sum2
+#| echo: false
+```
+:::
+
+## R function `round()` {auto-animate=true}
+
+::: panel-tabset
+### Code
+
+Function with default argument.
+
+```{r}
+#| label: fun-round2
+#| eval: false
+round(x = 42.58756)
+```
+
+or 
+
+```{r}
+#| label: fun-round22
+#| eval: false
+round(42.58756)
+```
+
+### Output
+
+```{r}
+#| label: fun-round2
+#| echo: false
+```
+
+or
+
+```{r}
+#| label: fun-round22
+#| echo: false
+```
+:::
+
+## R function `round()`
+
+::: panel-tabset
+### Code
+
+Function with a specific value of an argument.
+
+```{r}
+#| label: fun-round3
+#| eval: false
+round(x = 46.58754, digits = 2)
+```
+
+or
+
+```{r}
+#| label: fun-round33
+#| eval: false
+round(46.58754, 2)
+```
+
+### Output
+
+```{r}
+#| label: fun-round3
+#| echo: false
+```
+
+or
+
+```{r}
+#| label: fun-round33
+#| echo: false
+```
+:::
+
+## R function `sqrt()` {auto-animate=true}
+
+::: panel-tabset
+### Code
+
+Function with a specific value of an argument.
+
+```{r}
+#| label: fun-sqrt
+#| eval: false
+sqrt(x = 9)
+```
+
+### Output
+
+```{r}
+#| label: fun-sqrt
+#| echo: false
+```
+:::
+
+## Sequence Function `seq.int()` {auto-animate=true}
+
+::: panel-tabset
+### Code
+
+Function with a specific value of an argument.
+
+```{r}
+#| label: fun-seq
+#| eval: false
+seq.int(from = 10, to = 30, by = 5)
+```
+
+or
+
+```{r}
+#| label: fun-seq11
+#| eval: false
+seq.int(10, 30, 5)
+```
+
+### Output
+
+```{r}
+#| label: fun-seq
+#| echo: false
+```
+
+or 
+
+```{r}
+#| label: fun-seq1
+#| echo: false
+```
+
+or
+
+```{r}
+#| label: fun-seq11
+#| echo: false
+```
+
+:::
+
+## Plot using R {auto-animate=true}
+
+::: panel-tabset
+### Code
+
+```{r}
+#| label: plot1
+#| eval: false
+plot(1:100)
+```
+
+### Output
+
+```{r}
+#| label: plot1
+#| echo: false
+```
+:::
+
+
+## Getting Help with R
+
+- The `help()` function and `?` help operator in R. 
+
+- Use `args()` function to the get the list of arguments of a function.
+
+::: footer
+[R Website](https://www.r-project.org/help.html)
+:::
+
+---
+
+## 🇬🇭 Thank You 🇬🇭 {.center-slide}
+
+Ghana R Conference Team, 2026
+
